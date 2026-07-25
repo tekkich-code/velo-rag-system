@@ -1,0 +1,10 @@
+version: '3.8'
+
+services:
+  bot:
+    build: .
+    container_name: velo_rag_bot
+    restart: unless-stopped
+    env_file:
+      - .env
+    # Add your DB service here if migrating from Supabase in the future
