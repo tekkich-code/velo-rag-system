@@ -8,7 +8,7 @@ logger = logging.getLogger(__name__)
 # но направляем её на серверы GROQ
 client = AsyncOpenAI(
     api_key=settings.GROQ_API_KEY, # <--- Меняем название здесь
-    base_url="https://api.groq.com/openai/v1" 
+    base_url="https://openrouter.ai/api/v1"
 )
 
 async def generate_response_with_gemini(user_query: str, retrieved_posts: list) -> str:
@@ -48,7 +48,7 @@ async def generate_response_with_gemini(user_query: str, retrieved_posts: list) 
 
     try:
         response = await client.chat.completions.create(
-            model="llama-3.3-70b-versatile", 
+            model="openrouter/free", 
             messages=[
                 {"role": "system", "content": system_prompt},
                 {"role": "user", "content": user_message}
