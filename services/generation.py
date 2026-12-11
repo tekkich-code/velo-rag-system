@@ -48,7 +48,7 @@ async def generate_response_with_gemini(user_query: str, retrieved_posts: list) 
 
     try:
         response = await client.chat.completions.create(
-            model="openrouter/free", 
+            model="google/gemma-4-31b-it:free", 
             messages=[
                 {"role": "system", "content": system_prompt},
                 {"role": "user", "content": user_message}
